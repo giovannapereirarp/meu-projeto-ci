@@ -1,0 +1,50 @@
+   28  nano ~/.distroboxrc
+   29  source ~/.bashrc
+   30  distrobox create -i docker.io/library/archlinux:latest -n arch-box --home ~/arch-distrobox
+   31  cat ~/.distroboxrc
+   32  nano ~/.distroboxrc
+   33  exit
+   34  docker ps
+   35  sudo usermod -aG docker $USER
+   36  exit
+   37  sudo service docker start
+   38  Failed to start docker.service: Unit docker.service not found.
+   39  sudo apt update
+   40  sudo apt install docker.io -y
+   41  docker --version
+   42  sudo dockerd
+   43  exit
+   44  sudo dockerd
+   45  docker ps
+   46  distrobox create -i docker.io/library/archlinux:latest -n arch-box --home ~/arch-distrobox
+   47  distrobox enter arch-box
+   48  sudo mount --make-rshared /
+   49  distrobox enter arch-box
+   50  docker ps
+   51  cd
+   52  curl -O https://raw.githubusercontent.com/nektos/act/master/install.sh
+   53  sudo bash install.sh
+   54  sudo mv ./bin/act /usr/local/bin/act
+   55  act --version
+   56  mkdir meu-projeto
+   57  cd meu-projeto
+   58  mkdir -p .github/workflows
+   59  nano .github/workflows/hello.yml
+   60  act -l
+   61  act workflow_dispatch -q
+   62  mkdir meu-projeto-ci
+   63  cd meu-projeto-ci
+   64  git init
+   65  touch README.md
+   66  git add .
+   67  git commit -m "commit inicial"
+   68  mkdir -p .github/workflows
+   69  nano .github/workflows/01-hello-local.yml
+   70  act -l
+   71  act -W .github/workflows/01-hello-local.yml | grep "Iniciando\|Finalizado"
+   72  nano .github/workflows/02-pipeline-principal.yml
+   73  act -n
+   74  act -l
+   75  act -W .github/workflows/02-pipeline-principal.yml -P ubuntu-latest=node:slim
+   76  act -j scan-de-seguranca
+   77  history 50 > comandos.txt
